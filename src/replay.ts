@@ -101,7 +101,7 @@ export async function replay(options: Replaying): Promise<number> {
             item.lock = problems;
             continue;
           }
-          item.root = (await readJson<any>(recorded, LOCK_FILE)).root;
+          item.root = (await readJson<{ root: string }>(recorded, LOCK_FILE)).root;
         }
         const recording = await readJson<Recording>(recorded, RECORDING_FILE);
         if (typeof recording !== 'object' || recording === null) {
